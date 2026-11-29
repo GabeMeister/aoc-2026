@@ -1,47 +1,38 @@
 (ns aoc.y2025.day03
-  (:require [aoc.util :as u]
-            [clojure.pprint :refer [pprint]]
-            [clojure.string :as str]))
+  (:require [aoc.util :as u]))
 
 (def example "987654321111111
 811111111111119
 234234234234278
 818181911112111")
 
-(defn parse-line [l]
-  (mapv #(Character/digit % 10) l))
-
 (defn parse [s]
-  (let [lines (u/lines s)]
-    (mapv parse-line lines)))
+  (mapv (fn [line] (mapv #(Character/digit % 10) line)) (u/lines s)))
 
-(defn get-largest-joltage [nums-vec]
-  (let [num (count nums-vec)]
-    (apply max (for [x (range num)
-                     y (range (+ x 1) num)]
-                 (+ (* 10 (nums-vec x)) (nums-vec y))))))
+(defn max-joltage
+  "The biggest number you can make by keeping k of the digits, in order."
+  [k digits]
+  (->> digits
+       ;; When a bigger digit comes in, drop smaller kept digits before it
+       ;; while we can still afford to skip digits.
+       (reduce (fn [{:keys [kept burns]} d]
+                 (loop [kept kept burns burns]
+                   (if (and (pos? burns) (seq kept) (< (peek kept) d))
+                     (recur (pop kept) (dec burns))
+                     {:kept (conj kept d) :burns burns})))
+               {:kept [] :burns (- (count digits) k)})
+       :kept
+       (take k)
+       (reduce #(+ (* 10 %1) %2) 0)))
 
-(defn part1 [s]
-  (->> s
-       parse
-       (mapv get-largest-joltage)
-       (apply +)))
+(defn solve [k s]
+  (->> s parse (map #(max-joltage k %)) (reduce +)))
 
-(defn get-largest-joltage-reduce [{:keys [kept burns-left]} digit]
-  (loop [kept kept burns-left burns-left]
-    (if (and (pos? burns-left) (seq kept) (< (peek kept) digit))
-      (recur (pop kept) (dec burns-left))
-      {:kept (conj kept digit) :burns-left burns-left})))
+(defn part1 [s] (solve 2 s))
+(defn part2 [s] (solve 12 s))
 
-(defn part2 [s]
-  (let [data (parse s)]
-    (->> data
-         (mapv #(reduce get-largest-joltage-reduce {:kept [] :burns-left (- (count %) 12)} %))
-         (mapv :kept)
-         (mapv #(take 12 %))
-         (mapv str/join)
-         (mapv parse-long)
-         (reduce + 0))))
-
-(part1 (u/input 3))
-(part2 (u/input 3))
+(comment
+  (part1 example)
+  (part1 (u/input 3))
+  (part2 example)
+  (part2 (u/input 3)))

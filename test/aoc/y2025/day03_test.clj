@@ -3,5 +3,7 @@
             [clojure.test :refer [deftest is]]))
 
 (deftest part1-example
-  ;; Swap nil for the answer the puzzle gives for its example.
-  (is (= nil (day/part1 day/example))))
+  (is (= 357 (day/part1 day/example))))
+
+(deftest part2-example
+  (is (= 3121910778619 (day/part2 day/example))))
