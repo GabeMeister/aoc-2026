@@ -1,0 +1,13 @@
+/target
+/classes
+/checkouts
+.nrepl-port
+.prepl-port
+.lein-*
+.cpcache/
+.calva/output-window/
+.lsp/.cache/
+.clj-kondo/.cache/
+# AoC asks people not to publish their puzzle inputs.
+/resources/aoc/
+.calva/repl.calva-repl
