@@ -4,27 +4,28 @@
             [clojure.java.io :as io]
             [clojure.string :as str]))
 
-(def year 2025)
+(def year 2026)
 
-(defn- input-file [day]
+(defn- input-file [year day]
   (io/file "resources" "aoc" (str year) (format "day%02d.txt" day)))
 
 (defn input
-  "Your puzzle input for a day as one string.
+  "Your puzzle input for a day as one string, for this year unless you pass one.
   The first call downloads it using the AOC_SESSION env var and saves it locally,
   so the AoC servers are only hit once per day."
-  [day]
-  (let [f (input-file day)]
-    (when-not (.exists f)
-      (let [session (or (System/getenv "AOC_SESSION")
-                        (throw (ex-info "Set AOC_SESSION to your adventofcode.com session cookie, or paste the input into the file manually."
-                                        {:file (str f)})))
-            body (:body (http/get (format "https://adventofcode.com/%d/day/%d/input" year day)
-                                  {:headers {"Cookie" (str "session=" session)
-                                             "User-Agent" "clojure aoc helper"}}))]
-        (io/make-parents f)
-        (spit f body)))
-    (str/trimr (slurp f))))
+  ([day] (input year day))
+  ([year day]
+   (let [f (input-file year day)]
+     (when-not (.exists f)
+       (let [session (or (System/getenv "AOC_SESSION")
+                         (throw (ex-info "Set AOC_SESSION to your adventofcode.com session cookie, or paste the input into the file manually."
+                                         {:file (str f)})))
+             body (:body (http/get (format "https://adventofcode.com/%d/day/%d/input" year day)
+                                   {:headers {"Cookie" (str "session=" session)
+                                              "User-Agent" "clojure aoc helper"}}))]
+         (io/make-parents f)
+         (spit f body)))
+     (str/trimr (slurp f)))))
 
 (defn lines [s] (str/split-lines s))
 

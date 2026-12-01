@@ -33,6 +33,6 @@
 
 (comment
   (part1 example)
-  (part1 (u/input 3))
+  (part1 (u/input 2025 3))
   (part2 example)
-  (part2 (u/input 3)))
+  (part2 (u/input 2025 3)))
