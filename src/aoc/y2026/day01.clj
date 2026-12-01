@@ -28,8 +28,6 @@
 (defn parse [s]
   (mapv parse-long (u/lines s)))
 
-((frequencies [1 2 2 2 2 3]) 2)
-
 (defn frequent-nums [cmp nums]
   (->> nums
        frequencies
