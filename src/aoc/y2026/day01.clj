@@ -30,14 +30,19 @@
 
 ((frequencies [1 2 2 2 2 3]) 2)
 
-(defn frequent-nums [nums]
-  (reduce * (mapv first (take 3 (sort-by val < (frequencies nums))))))
+(defn frequent-nums [cmp nums]
+  (->> nums
+       frequencies
+       (sort-by val cmp)
+       (take 3)
+       (mapv first)
+       (reduce *)))
 
 (defn part1 [s]
-  (->> s parse frequent-nums))
+  (->> s parse (frequent-nums >)))
 
 (defn part2 [s]
-  nil)
+  (->> s parse (frequent-nums <)))
 
 (def real-input (u/input 1))
 
@@ -47,5 +52,3 @@
   (part1 real-input)
   (part2 example)
   (part2 real-input))
-
-(part1 real-input)
