@@ -34,12 +34,12 @@
     [(+ (roll 0) x) (+ (roll 1) y)]))
 
 (defn is-roll-accessible [roll rolls]
-  (let [surrounding (get-surrounding-rolls roll)]
-    surrounding))
+  (let [surrounding (get-surrounding-rolls roll)
+        num-surrounding (count (filter #(rolls %) surrounding))]
+    (< num-surrounding 4)))
 
 (defn accessible-rolls-count [rolls]
-  (pprint rolls)
-  (is-roll-accessible [0 0] rolls))
+  (count (filter #(is-roll-accessible % rolls) rolls)))
 
 (defn part1 [s]
   (->> s
@@ -49,12 +49,13 @@
 (defn part2 [s]
   nil)
 
+(def real-input (u/input 2025 4))
 
 (comment
   (pprint (parse example))
   (part1 example)
-  (part1 (u/input 4))
+  (part1 real-input)
   (part2 example)
-  (part2 (u/input 4)))
+  (part2 real-input))
 
-(part1 example)
+(part1 real-input)

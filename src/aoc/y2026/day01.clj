@@ -25,6 +25,7 @@
 43
 76")
 
+
 (defn parse [s]
   (mapv parse-long (u/lines s)))
 
@@ -37,7 +38,9 @@
        (reduce *)))
 
 (defn part1 [s]
-  (->> s parse (frequent-nums >)))
+  (->> s
+       parse
+       (frequent-nums >)))
 
 (defn part2 [s]
   (->> s parse (frequent-nums <)))
@@ -50,3 +53,5 @@
   (part1 real-input)
   (part2 example)
   (part2 real-input))
+
+(parse real-input)
