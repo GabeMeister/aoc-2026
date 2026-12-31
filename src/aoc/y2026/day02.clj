@@ -11,7 +11,7 @@
                          "g" {"r" 3 "o" 4 "y" 5 "g" 6 "b" 1 "v" 2}
                          "b" {"r" 2 "o" 3 "y" 4 "g" 5 "b" 6 "v" 1}
                          "v" {"r" 1 "o" 2 "y" 3 "g" 4 "b" 5 "v" 6}})
-
+(map str "ryovvb")
 (defn parse [s]
   (map str s))
 
